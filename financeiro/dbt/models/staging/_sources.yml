@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      CSVs gerados por financeiro/scripts (extrai_contas.py, extrai_pagamento.py,
+      carrega_indices.py). Lidos direto do disco; regenerar rodando os scripts.
+    meta:
+      external_location: "read_csv('../data/raw/{name}.csv', delim=';', header=true, all_varchar=true)"
+    tables:
+      - name: despesa_celula
+        description: Células REAIS das abas individuais da planilha de despesas, uma por linha.
+      - name: despesa_preenchida
+        description: Células da aba Despesas que não são reais (cópia, média, extrapolação).
+      - name: despesas_consolidado
+        description: Aba Despesas inteira, só para reconciliação.
+      - name: funcionarios_mes
+        description: Nº de pessoas citadas nos comentários da folha (sem nomes).
+      - name: reserva_pagamento
+        description: Código da coluna Banco do cadastro, por reserva (sem dados pessoais).
+      - name: indice
+        description: IPCA (IBGE) e salário mínimo, mensais.
+
+  - name: v2
+    description: Banco do guest-flow-v2, anexado SÓ LEITURA como `guest_flow`. Dado real de hospedagem.
+    database: guest_flow
+    schema: main_staging
+    tables:
+      - name: stg_fato_reserva
+      - name: stg_inventario_mensal
+
+  - name: v2_int
+    database: guest_flow
+    schema: main
+    tables:
+      - name: int_noites_completo
+        description: Grão reserva x quarto x noite (mapa + cadastro), já filtrado pelo inventário.
+      - name: int_noites_mapa
+      - name: int_noites_so_cadastro
+
+  - name: v2_marts
+    database: guest_flow
+    schema: main_marts
+    tables:
+      - name: mart_ocupacao_mensal

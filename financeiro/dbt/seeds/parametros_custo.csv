@@ -1,0 +1,82 @@
+parametro;conta_codigo;centro_custo;tipo;cenario;valor;unidade;direcionador;preco_de;vigente_de;vigente_ate;origem_dado;fonte;observacao
+energia_kwh_por_diaria;5.1.01;pousada;divisao;baixo;5.0;kWh/diaria;diaria_ocupada_pousada;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+energia_kwh_por_diaria;5.1.01;pousada;divisao;base;6.0;kWh/diaria;diaria_ocupada_pousada;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+energia_kwh_por_diaria;5.1.01;pousada;divisao;alto;8.5;kWh/diaria;diaria_ocupada_pousada;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+energia_kwh_por_diaria;5.1.01;kitinetes;divisao;baixo;3.0;kWh/diaria;diaria_ocupada_kit;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+energia_kwh_por_diaria;5.1.01;kitinetes;divisao;base;4.0;kWh/diaria;diaria_ocupada_kit;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+energia_kwh_por_diaria;5.1.01;kitinetes;divisao;alto;5.0;kWh/diaria;diaria_ocupada_kit;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+agua_m3_por_pax_noite;5.1.02;pousada;divisao;baixo;0.10;m3/pax_noite;pax_noite;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+agua_m3_por_pax_noite;5.1.02;pousada;divisao;base;0.13;m3/pax_noite;pax_noite;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+agua_m3_por_pax_noite;5.1.02;pousada;divisao;alto;0.18;m3/pax_noite;pax_noite;;2006-12-01;;derivado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+fgts_pct_folha;5.2.05;pousada;custo;baixo;8;%folha;folha;;2006-12-01;;derivado;Lei 8.036/1990, art. 15: 8% da remuneração;sobre salários e 13º reais
+fgts_pct_folha;5.2.05;pousada;custo;base;8;%folha;folha;;2006-12-01;;derivado;Lei 8.036/1990, art. 15: 8% da remuneração;sobre salários e 13º reais
+fgts_pct_folha;5.2.05;pousada;custo;alto;8;%folha;folha;;2006-12-01;;derivado;Lei 8.036/1990, art. 15: 8% da remuneração;sobre salários e 13º reais
+taxa_cartao_credito_pct;5.0.02;pousada;custo;baixo;2.5;%receita;receita_cartao_credito;;2006-12-01;;estimado;referência de mercado ilustrativa;só reservas com código cc, combinações ficam de fora
+taxa_cartao_credito_pct;5.0.02;pousada;custo;base;3.0;%receita;receita_cartao_credito;;2006-12-01;;estimado;referência de mercado ilustrativa;só reservas com código cc, combinações ficam de fora
+taxa_cartao_credito_pct;5.0.02;pousada;custo;alto;4.0;%receita;receita_cartao_credito;;2006-12-01;;estimado;referência de mercado ilustrativa;só reservas com código cc, combinações ficam de fora
+taxa_cartao_debito_pct;5.0.02;pousada;custo;baixo;1.5;%receita;receita_cartao_debito;;2006-12-01;;estimado;referência de mercado ilustrativa;só reservas com código cd
+taxa_cartao_debito_pct;5.0.02;pousada;custo;base;2.0;%receita;receita_cartao_debito;;2006-12-01;;estimado;referência de mercado ilustrativa;só reservas com código cd
+taxa_cartao_debito_pct;5.0.02;pousada;custo;alto;2.5;%receita;receita_cartao_debito;;2006-12-01;;estimado;referência de mercado ilustrativa;só reservas com código cd
+comissao_booking_pct;5.0.01;pousada;custo;baixo;12;%receita;receita_canal_booking;;2006-12-01;;estimado;referência de mercado ilustrativa;
+comissao_booking_pct;5.0.01;pousada;custo;base;15;%receita;receita_canal_booking;;2006-12-01;;estimado;referência de mercado ilustrativa;
+comissao_booking_pct;5.0.01;pousada;custo;alto;18;%receita;receita_canal_booking;;2006-12-01;;estimado;referência de mercado ilustrativa;
+comissao_decolar_pct;5.0.01;pousada;custo;baixo;12;%receita;receita_canal_decolar;;2006-12-01;;estimado;referência de mercado ilustrativa;
+comissao_decolar_pct;5.0.01;pousada;custo;base;15;%receita;receita_canal_decolar;;2006-12-01;;estimado;referência de mercado ilustrativa;
+comissao_decolar_pct;5.0.01;pousada;custo;alto;20;%receita;receita_canal_decolar;;2006-12-01;;estimado;referência de mercado ilustrativa;
+comissao_hotel_urbano_pct;5.0.01;pousada;custo;baixo;15;%receita;receita_canal_hotel_urbano;;2006-12-01;;estimado;referência de mercado ilustrativa;venda de pacotes com desconto, comissão incerta
+comissao_hotel_urbano_pct;5.0.01;pousada;custo;base;20;%receita;receita_canal_hotel_urbano;;2006-12-01;;estimado;referência de mercado ilustrativa;venda de pacotes com desconto, comissão incerta
+comissao_hotel_urbano_pct;5.0.01;pousada;custo;alto;30;%receita;receita_canal_hotel_urbano;;2006-12-01;;estimado;referência de mercado ilustrativa;venda de pacotes com desconto, comissão incerta
+comissao_trend_pct;5.0.01;pousada;custo;baixo;10;%receita;receita_canal_trend;;2006-12-01;;estimado;referência de mercado ilustrativa;operadora, pode ter sido tarifa líquida
+comissao_trend_pct;5.0.01;pousada;custo;base;15;%receita;receita_canal_trend;;2006-12-01;;estimado;referência de mercado ilustrativa;operadora, pode ter sido tarifa líquida
+comissao_trend_pct;5.0.01;pousada;custo;alto;20;%receita;receita_canal_trend;;2006-12-01;;estimado;referência de mercado ilustrativa;operadora, pode ter sido tarifa líquida
+iptu_ano;5.5.01;pousada;custo;baixo;2000.00;R$/ano;ano;2019-05-01;2006-12-01;;estimado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+iptu_ano;5.5.01;pousada;custo;base;3600.00;R$/ano;ano;2019-05-01;2006-12-01;;estimado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+iptu_ano;5.5.01;pousada;custo;alto;8000.00;R$/ano;ano;2019-05-01;2006-12-01;;estimado;valor fictício para demonstração;exemplo ilustrativo, substitua pelos seus parâmetros
+cafe_por_pax_noite;5.0.03;pousada;custo;baixo;;R$/pax_noite;pax_noite;;2006-12-01;;estimado;PENDENTE — preencher;insumos do café por pessoa
+cafe_por_pax_noite;5.0.03;pousada;custo;base;;R$/pax_noite;pax_noite;;2006-12-01;;estimado;PENDENTE — preencher;insumos do café por pessoa
+cafe_por_pax_noite;5.0.03;pousada;custo;alto;;R$/pax_noite;pax_noite;;2006-12-01;;estimado;PENDENTE — preencher;insumos do café por pessoa
+lavanderia_por_diaria;5.0.04;pousada;custo;baixo;;R$/diaria;diaria_ocupada_total;;2006-12-01;;estimado;PENDENTE — preencher;custo por diária ocupada (própria ou terceirizada)
+lavanderia_por_diaria;5.0.04;pousada;custo;base;;R$/diaria;diaria_ocupada_total;;2006-12-01;;estimado;PENDENTE — preencher;custo por diária ocupada (própria ou terceirizada)
+lavanderia_por_diaria;5.0.04;pousada;custo;alto;;R$/diaria;diaria_ocupada_total;;2006-12-01;;estimado;PENDENTE — preencher;custo por diária ocupada (própria ou terceirizada)
+enxoval_por_quarto_ano;5.0.05;pousada;custo;baixo;;R$/quarto/ano;quarto_disponivel_ano;;2006-12-01;;estimado;PENDENTE — preencher;reposição de toalhas e roupa de cama
+enxoval_por_quarto_ano;5.0.05;pousada;custo;base;;R$/quarto/ano;quarto_disponivel_ano;;2006-12-01;;estimado;PENDENTE — preencher;reposição de toalhas e roupa de cama
+enxoval_por_quarto_ano;5.0.05;pousada;custo;alto;;R$/quarto/ano;quarto_disponivel_ano;;2006-12-01;;estimado;PENDENTE — preencher;reposição de toalhas e roupa de cama
+amenities_limpeza_por_diaria;5.0.06;pousada;custo;baixo;;R$/diaria;diaria_ocupada_total;;2006-12-01;;estimado;PENDENTE — preencher;sabonete, papel, produtos de limpeza
+amenities_limpeza_por_diaria;5.0.06;pousada;custo;base;;R$/diaria;diaria_ocupada_total;;2006-12-01;;estimado;PENDENTE — preencher;sabonete, papel, produtos de limpeza
+amenities_limpeza_por_diaria;5.0.06;pousada;custo;alto;;R$/diaria;diaria_ocupada_total;;2006-12-01;;estimado;PENDENTE — preencher;sabonete, papel, produtos de limpeza
+gas_mes;5.1.03;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;parte fixa do gás
+gas_mes;5.1.03;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;parte fixa do gás
+gas_mes;5.1.03;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;parte fixa do gás
+gas_por_pax_noite;5.1.03;pousada;custo;baixo;;R$/pax_noite;pax_noite;;2006-12-01;;estimado;PENDENTE — preencher;aquecimento de água e cozinha
+gas_por_pax_noite;5.1.03;pousada;custo;base;;R$/pax_noite;pax_noite;;2006-12-01;;estimado;PENDENTE — preencher;aquecimento de água e cozinha
+gas_por_pax_noite;5.1.03;pousada;custo;alto;;R$/pax_noite;pax_noite;;2006-12-01;;estimado;PENDENTE — preencher;aquecimento de água e cozinha
+diaristas_por_diaria_alta;5.2.06;pousada;custo;baixo;;R$/diaria;diaria_ocupada_alta;;2006-12-01;;estimado;PENDENTE — preencher;custo de diarista dividido pelas diárias ocupadas de dez-fev
+diaristas_por_diaria_alta;5.2.06;pousada;custo;base;;R$/diaria;diaria_ocupada_alta;;2006-12-01;;estimado;PENDENTE — preencher;custo de diarista dividido pelas diárias ocupadas de dez-fev
+diaristas_por_diaria_alta;5.2.06;pousada;custo;alto;;R$/diaria;diaria_ocupada_alta;;2006-12-01;;estimado;PENDENTE — preencher;custo de diarista dividido pelas diárias ocupadas de dez-fev
+pro_labore_mes;5.2.07;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;retirada dos sócios
+pro_labore_mes;5.2.07;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;retirada dos sócios
+pro_labore_mes;5.2.07;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;retirada dos sócios
+contador_mes;5.3.03;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;honorários contábeis
+contador_mes;5.3.03;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;honorários contábeis
+contador_mes;5.3.03;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;honorários contábeis
+internet_tv_mes;5.3.02;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;
+internet_tv_mes;5.3.02;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;
+internet_tv_mes;5.3.02;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;
+marketing_mes;5.3.04;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;anúncios, site, guias
+marketing_mes;5.3.04;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;anúncios, site, guias
+marketing_mes;5.3.04;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;anúncios, site, guias
+manutencao_mes;5.4.01;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;reparos, pintura, material
+manutencao_mes;5.4.01;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;reparos, pintura, material
+manutencao_mes;5.4.01;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;reparos, pintura, material
+piscina_mes_verao;5.4.02;pousada;custo;baixo;;R$/mes;mes_verao;;2006-12-01;;estimado;PENDENTE — preencher;manutenção + enchimentos, por mês de dez a mar
+piscina_mes_verao;5.4.02;pousada;custo;base;;R$/mes;mes_verao;;2006-12-01;;estimado;PENDENTE — preencher;manutenção + enchimentos, por mês de dez a mar
+piscina_mes_verao;5.4.02;pousada;custo;alto;;R$/mes;mes_verao;;2006-12-01;;estimado;PENDENTE — preencher;manutenção + enchimentos, por mês de dez a mar
+seguro_ano;5.5.02;pousada;custo;baixo;;R$/ano;ano;;2006-12-01;;estimado;PENDENTE — preencher;
+seguro_ano;5.5.02;pousada;custo;base;;R$/ano;ano;;2006-12-01;;estimado;PENDENTE — preencher;
+seguro_ano;5.5.02;pousada;custo;alto;;R$/ano;ano;;2006-12-01;;estimado;PENDENTE — preencher;
+alvaras_taxas_ano;5.5.03;pousada;custo;baixo;;R$/ano;ano;;2006-12-01;;estimado;PENDENTE — preencher;
+alvaras_taxas_ano;5.5.03;pousada;custo;base;;R$/ano;ano;;2006-12-01;;estimado;PENDENTE — preencher;
+alvaras_taxas_ano;5.5.03;pousada;custo;alto;;R$/ano;ano;;2006-12-01;;estimado;PENDENTE — preencher;
+seguranca_mes;5.5.04;pousada;custo;baixo;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;monitoramento/alarme
+seguranca_mes;5.5.04;pousada;custo;base;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;monitoramento/alarme
+seguranca_mes;5.5.04;pousada;custo;alto;;R$/mes;mes;;2006-12-01;;estimado;PENDENTE — preencher;monitoramento/alarme

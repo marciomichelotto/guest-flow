@@ -1,0 +1,27 @@
+name: 'guest_flow_financeiro'
+version: '1.0.0'
+config-version: 2
+profile: 'guest_flow_financeiro'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  mes_base_deflacao: '2016-12-01'   # valores corrigidos para R$ de dez/2016 (decisão do proprietário)
+  janela_inicio: '2006-12-01'
+  janela_fim: '2017-12-01'
+
+models:
+  guest_flow_financeiro:
+    staging:      {+materialized: view,  +schema: staging}
+    intermediate: {+materialized: view,  +schema: intermediate}
+    core:         {+materialized: table, +schema: core}
+    marts:        {+materialized: table, +schema: marts}
+
+seeds:
+  guest_flow_financeiro:
+    +schema: seeds
+    +delimiter: ";"

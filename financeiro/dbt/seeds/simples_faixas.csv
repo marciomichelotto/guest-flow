@@ -1,0 +1,9 @@
+vigente_de;vigente_ate;rbt12_de;rbt12_ate;aliquota_pct;cpp_pct;iss_pct;fonte;conferido
+2012-01-01;2017-12-31;0;180000;6.00;4.00;2.00;LC 123/2006, Anexo III, redação da LC 139/2011 (idealsoftwares.com.br/tabelas/tabela.php?id=178);true
+2012-01-01;2017-12-31;180000.01;360000;8.21;4.00;2.79;idem;true
+2012-01-01;2017-12-31;360000.01;540000;10.26;4.07;3.50;idem;true
+2012-01-01;2017-12-31;540000.01;720000;11.31;4.47;3.84;idem;true
+2007-07-01;2011-12-31;0;120000;6.00;4.00;2.00;LC 123/2006, Anexo III, redação original (faixas de R$ 120 mil) — de memória, conferir;false
+2007-07-01;2011-12-31;120000.01;240000;8.21;4.00;2.79;idem;false
+2007-07-01;2011-12-31;240000.01;360000;10.26;4.07;3.50;idem;false
+2007-07-01;2011-12-31;360000.01;480000;11.31;4.47;3.84;idem;false

@@ -1,0 +1,9 @@
+fornecedor_sk;fornecedor;nome_generico;tipo;conta_codigo_padrao;observacao
+-1;desconhecido;Desconhecido;;;membro padrão
+1;energia;Concessionária de energia;utilidade;5.1.01;
+2;agua;Concessionária de água;utilidade;5.1.02;
+3;telefone_linha_1;Linha fixa 1 (comercial);telefonia;5.3.01;
+4;telefone_linha_2;Linha fixa 2 (em nome de pessoa física, uso da pousada);telefonia;5.3.01;100% pousada (decisão F1.7)
+5;telefone_linha_3;Linha 3, plano de operadora (em nome de pessoa física, uso da pousada);telefonia;5.3.01;100% pousada (decisão F1.7)
+6;telefone_embratel;Longa distância (Embratel);telefonia;5.3.01;
+7;telefone_intelig;Longa distância (Intelig);telefonia;5.3.01;

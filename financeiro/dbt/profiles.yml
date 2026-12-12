@@ -1,0 +1,13 @@
+# Perfil local: rode o dbt de dentro de financeiro/dbt (dbt build --profiles-dir .).
+# O banco do guest-flow-v2 entra SÓ LEITURA, com o alias que as views dele esperam.
+guest_flow_financeiro:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'financeiro.duckdb'
+      threads: 4
+      attach:
+        - path: '../../dbt/guest_flow.duckdb'
+          alias: guest_flow
+          read_only: true

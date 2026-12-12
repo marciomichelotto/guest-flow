@@ -1,0 +1,6 @@
+serie;mes_conta;motivo
+telefone_rs;2016-01-01;aba Despesas omite a linha 1 (tabela auxiliar Q:W da aba Telefone sem a coluna R em 2016) e copia 2015 sobre a linha 3 zerada
+telefone_rs;2016-02-01;idem
+telefone_rs;2016-03-01;aba Despesas omite a linha 1 em 2016 (tabela auxiliar Q:W)
+telefone_rs;2016-04-01;idem
+telefone_rs;2016-05-01;idem

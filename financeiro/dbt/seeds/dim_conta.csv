@@ -1,0 +1,39 @@
+conta_sk;conta_codigo;nome;grupo_usali;departamento;comportamento;direcionador_padrao;nivel;conta_pai_codigo
+1;4;Receitas;receita;receita;;;1;
+2;4.1.01;Receita de hospedagem;receita;hospedagem;;;3;4
+3;4.9;Deduções da receita;deducao;impostos;;;2;4
+4;4.9.01;Simples Nacional (valor anotado);deducao;impostos;variavel;receita;3;4.9
+5;4.9.02;Simples Nacional (diferença para a tabela do Anexo III);deducao;impostos;variavel;receita;3;4.9
+6;5;Custos e despesas;custo;custo;;;1;
+7;5.0;Custos variáveis de hospedagem;departamento_operado;hospedagem;;;2;5
+8;5.0.01;Comissão de canal (OTA e agência);departamento_operado;hospedagem;variavel;receita_canal;3;5.0
+9;5.0.02;Taxa de cartão;departamento_operado;hospedagem;variavel;receita_cartao;3;5.0
+10;5.0.03;Café da manhã;departamento_operado;hospedagem;variavel;pax_noite;3;5.0
+11;5.0.04;Lavanderia;departamento_operado;hospedagem;variavel;diaria_ocupada_total;3;5.0
+12;5.0.05;Reposição de enxoval;departamento_operado;hospedagem;fixo;quarto_disponivel_ano;3;5.0
+13;5.0.06;Amenities e produtos de limpeza;departamento_operado;hospedagem;variavel;diaria_ocupada_total;3;5.0
+14;5.1;Utilidades;nao_distribuido;utilidades;;;2;5
+15;5.1.01;Energia elétrica;nao_distribuido;utilidades;semivariavel;diaria_ocupada;3;5.1
+16;5.1.02;Água;nao_distribuido;utilidades;semivariavel;pax_noite;3;5.1
+17;5.1.03;Gás;nao_distribuido;utilidades;semivariavel;pax_noite;3;5.1
+18;5.2;Pessoal;departamento_operado;pessoal;;;2;5
+19;5.2.01;Salários;departamento_operado;pessoal;fixo;mes;3;5.2
+20;5.2.02;13º salário;departamento_operado;pessoal;fixo;ano;3;5.2
+21;5.2.03;Rescisões;departamento_operado;pessoal;fixo;evento;3;5.2
+22;5.2.04;INSS;departamento_operado;pessoal;fixo;folha;3;5.2
+23;5.2.05;FGTS;departamento_operado;pessoal;fixo;folha;3;5.2
+24;5.2.06;Diaristas;departamento_operado;pessoal;variavel;diaria_ocupada_alta;3;5.2
+25;5.2.07;Pró-labore;departamento_operado;pessoal;fixo;mes;3;5.2
+26;5.3;Administrativo e vendas;nao_distribuido;administrativo;;;2;5
+27;5.3.01;Telefonia;nao_distribuido;administrativo;fixo;mes;3;5.3
+28;5.3.02;Internet e TV;nao_distribuido;administrativo;fixo;mes;3;5.3
+29;5.3.03;Contador;nao_distribuido;administrativo;fixo;mes;3;5.3
+30;5.3.04;Marketing e anúncios;nao_distribuido;vendas;fixo;mes;3;5.3
+31;5.4;Manutenção;nao_distribuido;manutencao;;;2;5
+32;5.4.01;Manutenção predial;nao_distribuido;manutencao;fixo;mes;3;5.4
+33;5.4.02;Piscina (manutenção e enchimento);nao_distribuido;manutencao;fixo;mes_verao;3;5.4
+34;5.5;Custos fixos do imóvel;fixo;imovel;;;2;5
+35;5.5.01;IPTU;fixo;imovel;fixo;ano;3;5.5
+36;5.5.02;Seguro;fixo;imovel;fixo;ano;3;5.5
+37;5.5.03;Alvarás e taxas;fixo;imovel;fixo;ano;3;5.5
+38;5.5.04;Segurança e monitoramento;fixo;imovel;fixo;mes;3;5.5

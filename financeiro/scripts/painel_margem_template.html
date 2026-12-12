@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margem de contribuição mensal</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e3e3e0;
+  --grid: #ececea;
+  --axis: #b8b8b4;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --neg: #ec4647;
+  --chip-on: #191919;
+  --chip-on-text: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c; --grid: #262626; --axis: #4a4a4a;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --neg: #eb6263;
+    --chip-on: #efefef; --chip-on-text: #191919;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+.sub { color: var(--text-secondary); margin: 0 0 18px; max-width: 820px; }
+.filters { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 18px; }
+.filters .grp { display: flex; gap: 6px; align-items: center; }
+.filters .lbl { color: var(--text-secondary); font-size: 12px; margin-right: 4px; }
+.chip { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  padding: 5px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; }
+.chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-text); border-color: var(--chip-on); }
+select.chip { padding-right: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .k { color: var(--text-secondary); font-size: 12px; }
+.tile .v { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.tile .n { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 2px; font-weight: 620; }
+.card .cap { color: var(--text-secondary); font-size: 12px; margin: 0 0 8px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.legend span.line::before { height: 3px; border-radius: 2px; vertical-align: 3px; width: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .lbl-strong { fill: var(--text-primary); font-weight: 600; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  display: none; z-index: 10; min-width: 180px; }
+.tip b { display: block; margin-bottom: 4px; }
+.tip .row { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tip .row i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+td.neg { color: var(--neg); }
+details summary { cursor: pointer; font-weight: 620; font-size: 15px; }
+.note { color: var(--text-secondary); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <h1>Margem de contribuição mensal — dez/2006 a jul/2017</h1>
+  <p class="sub">Receita de hospedagem, custo variável, custo fixo e margem de contribuição por mês, a partir de
+    <code>marts.mart_margem_contribuicao_mensal</code>. É um <b>cenário</b>, não um achado: combina contas reais,
+    preenchimento de planilha e parâmetros.</p>
+
+  <div class="filters">
+    <div class="grp" id="f-cen"><span class="lbl">Cenário</span>
+      <button class="chip" data-v="baixo">Baixo</button>
+      <button class="chip" data-v="base" aria-pressed="true">Base</button>
+      <button class="chip" data-v="alto">Alto</button>
+    </div>
+    <div class="grp" id="f-val"><span class="lbl">Valores</span>
+      <button class="chip" data-v="nom" aria-pressed="true">Nominais</button>
+      <button class="chip" data-v="corr">R$ de dez/2016</button>
+    </div>
+    <div class="grp"><span class="lbl">Período</span>
+      <select class="chip" id="f-ini"></select><span class="lbl">a</span><select class="chip" id="f-fim"></select>
+    </div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card">
+    <h2>Receita, custo total e margem de contribuição por ano</h2>
+    <p class="cap" id="cap-anual"></p>
+    <div class="legend">
+      <span class="line" style="--c:var(--series-1)">Receita de hospedagem</span>
+      <span class="line" style="--c:var(--series-2)">Custo total</span>
+      <span class="line" style="--c:var(--series-3)">Margem de contribuição</span>
+    </div>
+    <div id="ch-anual"></div>
+  </div>
+
+  <div class="card">
+    <h2>Margem de contribuição por mês</h2>
+    <p class="cap">Receita − custo variável. Meses sem hóspedes ficam levemente negativos (custo variável mínimo).</p>
+    <div class="legend">
+      <span style="--c:var(--series-1)">Positiva</span>
+      <span style="--c:var(--neg)">Negativa</span>
+    </div>
+    <div id="ch-mensal"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Custo fixo e variável por ano</h2>
+      <p class="cap">Mart mensal: no mês isolado o fixo de energia/água pode ficar negativo; no ano isso se compensa.</p>
+      <div class="legend">
+        <span style="--c:var(--series-1)">Custo fixo</span>
+        <span style="--c:var(--series-2)">Custo variável</span>
+      </div>
+      <div id="ch-fixvar"></div>
+    </div>
+    <div class="card">
+      <h2>Custo por origem do dado, por ano</h2>
+      <p class="cap">Quanto do custo é conta real, derivado de regra/parâmetro ou estimado.</p>
+      <div class="legend">
+        <span style="--c:var(--series-1)">Real</span>
+        <span style="--c:var(--series-2)">Derivado</span>
+        <span style="--c:var(--series-3)">Estimado</span>
+      </div>
+      <div id="ch-origem"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <details open>
+      <summary>Tabela anual</summary>
+      <div id="tabela" style="margin-top:10px; overflow-x:auto"></div>
+    </details>
+  </div>
+  <p class="note">2006 tem só dezembro e 2017 vai até julho. Gerado por <code>scripts/gerar_painel_margem.py</code>.</p>
+</div>
+<div class="tip" id="tip"></div>
+</div>
+
+<script>
+const RAW = /*__DADOS__*/;
+const D = RAW.rows.map(r => Object.fromEntries(RAW.cols.map((c, i) => [c, r[i]])));
+const MONEY = ["receita_hospedagem","custo_variavel","custo_fixo","margem_contribuicao","custo_total","custo_real","custo_derivado","custo_estimado"];
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const st = { cen: "base", val: "nom", ini: null, fim: null };
+const anos = [...new Set(D.map(d => d.ano))].sort();
+st.ini = anos[0]; st.fim = anos[anos.length - 1];
+
+const brl = (v, dec = 0) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: dec, minimumFractionDigits: dec });
+const kfmt = v => { const a = Math.abs(v); const s = v < 0 ? "−" : "";
+  return a >= 1e6 ? s + (a/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1}) + " mi"
+       : a >= 1e3 ? s + Math.round(a/1e3) + " mil" : s + Math.round(a); };
+const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+function rows() {
+  return D.filter(d => d.cenario === st.cen && d.ano >= st.ini && d.ano <= st.fim).map(d => {
+    const f = st.val === "corr" ? d.fator_correcao_base : 1; const o = { ...d };
+    MONEY.forEach(k => o[k] = d[k] * f); return o; });
+}
+function annual(rs) {
+  const m = new Map();
+  rs.forEach(r => { if (!m.has(r.ano)) m.set(r.ano, { ano: r.ano, meses: 0, diarias_total: 0, ...Object.fromEntries(MONEY.map(k => [k, 0])) });
+    const a = m.get(r.ano); a.meses++; a.diarias_total += r.diarias_total; MONEY.forEach(k => a[k] += r[k]); });
+  return [...m.values()].sort((a, b) => a.ano - b.ano);
+}
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p;
+  return ([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => n <= s)) * p; }
+
+// ---------- tooltip ----------
+const tip = document.getElementById("tip");
+function showTip(ev, title, items) {
+  tip.innerHTML = `<b>${title}</b>` + items.map(([lab, v, c]) =>
+    `<div class="row"><span>${c ? `<i style="--c:${c}"></i>` : ""}${lab}</span><span>${v}</span></div>`).join("");
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => tip.style.display = "none";
+
+// ---------- axes ----------
+function frame(host, W, H, m, yMin, yMax, ticks = 5) {
+  host.innerHTML = "";
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, host);
+  const y = v => m.t + (H - m.t - m.b) * (1 - (v - yMin) / (yMax - yMin));
+  const step = (yMax - yMin) / ticks;
+  for (let i = 0; i <= ticks; i++) { const v = yMin + i * step;
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: Math.abs(v) < 1e-9 ? css("--axis") : css("--grid"), "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = kfmt(v); }
+  return { svg, y };
+}
+
+// ---------- chart 1: annual lines ----------
+function chartAnual(an) {
+  const host = document.getElementById("ch-anual");
+  const W = 1100, H = 320, m = { t: 14, r: 150, b: 28, l: 56 };
+  const keys = [["receita_hospedagem", "--series-1", "Receita"], ["custo_total", "--series-2", "Custo total"], ["margem_contribuicao", "--series-3", "Margem de contrib."]];
+  const max = niceMax(Math.max(...an.flatMap(a => keys.map(k => a[k[0]]))));
+  const min = Math.min(0, ...an.flatMap(a => keys.map(k => a[k[0]])));
+  const { svg, y } = frame(host, W, H, m, min < 0 ? -niceMax(-min) : 0, max);
+  const n = an.length, x = i => m.l + (n === 1 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (n - 1));
+  an.forEach((a, i) => el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = a.ano + (a.meses < 12 ? "*" : ""));
+  const ends = [];
+  keys.forEach(([k, c]) => {
+    el("path", { d: an.map((a, i) => (i ? "L" : "M") + x(i) + "," + y(a[k])).join(""), fill: "none", stroke: css(c), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    an.forEach((a, i) => el("circle", { cx: x(i), cy: y(a[k]), r: 4, fill: css(c), stroke: css("--surface-1"), "stroke-width": 2 }, svg));
+    ends.push({ k, c, yy: y(an[n - 1][k]) });
+  });
+  // direct labels at line ends, de-collided
+  ends.sort((a, b) => a.yy - b.yy); for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i-1].yy < 14) ends[i].yy = ends[i-1].yy + 14;
+  ends.forEach(e => { const lab = keys.find(k => k[0] === e.k)[2];
+    el("text", { x: x(n - 1) + 10, y: e.yy + 4, class: "lbl-strong" }, svg).textContent = lab; });
+  // crosshair
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+  const hit = el("rect", { x: m.l - 20, y: m.t, width: W - m.l - m.r + 40, height: H - m.t - m.b, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(n - 1, Math.round((p.x - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1)))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    const a = an[i];
+    showTip(ev, `${a.ano}${a.meses < 12 ? ` (${a.meses} meses)` : ""}`, [
+      ...keys.map(([k, c, l]) => [l, brl(a[k]), css(c)]),
+      ["MC / receita", a.receita_hospedagem ? (100 * a.margem_contribuicao / a.receita_hospedagem).toFixed(1).replace(".", ",") + "%" : "—"],
+      ["Receita − custo total", brl(a.receita_hospedagem - a.custo_total)]]);
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+}
+
+// ---------- chart 2: monthly MC bars ----------
+function chartMensal(rs) {
+  const host = document.getElementById("ch-mensal");
+  const W = 1100, H = 260, m = { t: 10, r: 10, b: 28, l: 56 };
+  const max = niceMax(Math.max(...rs.map(r => r.margem_contribuicao)));
+  const minV = Math.min(...rs.map(r => r.margem_contribuicao));
+  const yMin = minV < 0 ? -max / 5 * Math.ceil(-minV / (max / 5)) : 0;
+  const { svg, y } = frame(host, W, H, m, yMin, max, Math.round((max - yMin) / (max / 5)));
+  const n = rs.length, bw = (W - m.l - m.r) / n, gap = Math.min(2, bw * 0.25);
+  rs.forEach((r, i) => {
+    const v = r.margem_contribuicao, x0 = m.l + i * bw + gap / 2, w = Math.max(1, bw - gap);
+    const y0 = y(0), y1 = y(v), top = Math.min(y0, y1), h = Math.max(0.5, Math.abs(y1 - y0));
+    const rad = Math.min(3, w / 2, h);
+    // rounded on the data end only
+    const d = v >= 0
+      ? `M${x0},${y0}V${top + rad}Q${x0},${top} ${x0 + rad},${top}H${x0 + w - rad}Q${x0 + w},${top} ${x0 + w},${top + rad}V${y0}Z`
+      : `M${x0},${y0}V${top + h - rad}Q${x0},${top + h} ${x0 + rad},${top + h}H${x0 + w - rad}Q${x0 + w},${top + h} ${x0 + w},${top + h - rad}V${y0}Z`;
+    el("path", { d, fill: css(v >= 0 ? "--series-1" : "--neg") }, svg);
+    if (r.mes_num === 1) el("text", { x: x0 + w / 2, y: H - 8, "text-anchor": "middle" }, svg).textContent = r.ano;
+    const hit = el("rect", { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, `${MESES[r.mes_num - 1]}/${r.ano} · temporada ${r.fase_temporada}`, [
+      ["Receita", brl(r.receita_hospedagem)], ["Custo variável", brl(r.custo_variavel)],
+      ["Margem de contribuição", brl(r.margem_contribuicao), css(v >= 0 ? "--series-1" : "--neg")],
+      ["Custo fixo", brl(r.custo_fixo)], ["Diárias", r.diarias_total.toLocaleString("pt-BR")],
+      ["Pax-noite", Math.round(r.pax_noite || 0).toLocaleString("pt-BR")]]));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// ---------- stacked annual bars ----------
+function chartStack(hostId, an, keys) {
+  const host = document.getElementById(hostId);
+  const W = 540, H = 260, m = { t: 10, r: 6, b: 28, l: 52 };
+  const tot = a => keys.reduce((s, [k]) => s + Math.max(0, a[k]), 0);
+  const max = niceMax(Math.max(...an.map(tot)));
+  const { svg, y } = frame(host, W, H, m, 0, max);
+  const n = an.length, bw = (W - m.l - m.r) / n, w = Math.min(28, bw * 0.62);
+  an.forEach((a, i) => {
+    const cx = m.l + (i + 0.5) * bw, x0 = cx - w / 2; let acc = 0;
+    const segs = keys.map(([k, c]) => { const v = Math.max(0, a[k]); const s = { c, y0: y(acc), y1: y(acc + v), v }; acc += v; return s; }).filter(s => s.v > 0);
+    segs.forEach((s, j) => {
+      const top = s.y1, bot = s.y0 - (j > 0 ? 2 : 0), h = Math.max(0, bot - top);
+      if (h <= 0) return;
+      const last = j === segs.length - 1, r = last ? Math.min(3, h, w / 2) : 0;
+      const d = `M${x0},${bot}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + w - r}Q${x0 + w},${top} ${x0 + w},${top + r}V${bot}Z`;
+      el("path", { d, fill: css(s.c) }, svg);
+    });
+    el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = "'" + String(a.ano).slice(2) + (a.meses < 12 ? "*" : "");
+    const hit = el("rect", { x: m.l + i * bw, y: m.t, width: bw, height: H - m.t - m.b, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, `${a.ano}`, [
+      ...keys.map(([k, c, l]) => [l, brl(a[k]) + (tot(a) ? ` · ${Math.round(100 * Math.max(0, a[k]) / tot(a))}%` : ""), css(c)]),
+      ["Total", brl(tot(a))]]));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// ---------- tiles & table ----------
+function tiles(rs, an) {
+  const s = k => rs.reduce((t, r) => t + r[k], 0);
+  const rec = s("receita_hospedagem"), mc = s("margem_contribuicao"), cv = s("custo_variavel"), cf = s("custo_fixo"), ct = s("custo_total");
+  const pct = v => (100 * v).toFixed(1).replace(".", ",") + "%";
+  const per = `${MESES[rs[0].mes_num - 1]}/${rs[0].ano} a ${MESES[rs[rs.length-1].mes_num - 1]}/${rs[rs.length-1].ano}`;
+  const T = [["Receita de hospedagem", brl(rec), per], ["Custo variável", brl(cv), pct(cv / rec) + " da receita"],
+    ["Margem de contribuição", brl(mc), pct(mc / rec) + " da receita"], ["Custo fixo", brl(cf), pct(cf / rec) + " da receita"],
+    ["Receita − custo total", brl(rec - ct), pct((rec - ct) / rec) + " da receita"]];
+  document.getElementById("tiles").innerHTML = T.map(([k, v, n]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+  document.getElementById("cap-anual").textContent =
+    `Cenário ${st.cen}, ${st.val === "corr" ? "valores corrigidos para R$ de dez/2016" : "valores nominais"}. * ano incompleto (2006: só dezembro; 2017: até julho).`;
+}
+function tabela(an) {
+  const cols = [["Ano", a => a.ano + (a.meses < 12 ? "*" : "")], ["Diárias", a => a.diarias_total.toLocaleString("pt-BR")],
+    ["Receita", a => brl(a.receita_hospedagem)], ["Custo variável", a => brl(a.custo_variavel)],
+    ["Margem contrib.", a => brl(a.margem_contribuicao)], ["MC %", a => a.receita_hospedagem ? (100 * a.margem_contribuicao / a.receita_hospedagem).toFixed(1).replace(".", ",") + "%" : "—"],
+    ["Custo fixo", a => brl(a.custo_fixo)], ["Custo total", a => brl(a.custo_total)],
+    ["Receita − custo total", a => brl(a.receita_hospedagem - a.custo_total), a => a.receita_hospedagem - a.custo_total < 0],
+    ["% custo real", a => a.custo_total ? Math.round(100 * a.custo_real / a.custo_total) + "%" : "—"]];
+  document.getElementById("tabela").innerHTML = `<table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>` +
+    an.map(a => `<tr>${cols.map(c => `<td class="${c[2] && c[2](a) ? "neg" : ""}">${c[1](a)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+}
+
+function render() {
+  const rs = rows(); if (!rs.length) return; const an = annual(rs);
+  tiles(rs, an); chartAnual(an); chartMensal(rs);
+  chartStack("ch-fixvar", an, [["custo_fixo", "--series-1", "Custo fixo"], ["custo_variavel", "--series-2", "Custo variável"]]);
+  chartStack("ch-origem", an, [["custo_real", "--series-1", "Real"], ["custo_derivado", "--series-2", "Derivado"], ["custo_estimado", "--series-3", "Estimado"]]);
+  tabela(an);
+}
+
+// ---------- filters ----------
+function chips(id, key) {
+  document.querySelectorAll(`#${id} .chip`).forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(`#${id} .chip`).forEach(x => x.setAttribute("aria-pressed", x === b));
+    st[key] = b.dataset.v; render(); }));
+}
+chips("f-cen", "cen"); chips("f-val", "val");
+const fi = document.getElementById("f-ini"), ff = document.getElementById("f-fim");
+anos.forEach(a => { fi.add(new Option(a, a)); ff.add(new Option(a, a)); });
+fi.value = st.ini; ff.value = st.fim;
+fi.onchange = () => { st.ini = +fi.value; if (st.ini > st.fim) { st.fim = st.ini; ff.value = st.fim; } render(); };
+ff.onchange = () => { st.fim = +ff.value; if (st.fim < st.ini) { st.ini = st.fim; fi.value = st.ini; } render(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

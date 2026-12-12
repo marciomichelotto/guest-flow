@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fato_despesa_real
+    description: Contas reais, uma linha por conta x centro x fornecedor x mês da conta. Nunca contém estimativa.
+    columns:
+      - name: despesa_sk
+        tests: [unique, not_null]
+      - name: origem_dado
+        tests:
+          - not_null
+          - accepted_values: {values: ['real']}
+      - name: flag_qualidade
+        tests:
+          - accepted_values: {values: ['fora_da_operacao', 'evento_obra', 'suspeito']}
+      - name: fonte_celula
+        tests: [not_null]
+      - name: conta_codigo
+        tests:
+          - relationships: {to: ref('dim_conta'), field: conta_codigo}
+
+  - name: fato_consumo
+    description: kWh e m3 das contas reais. Base dos achados de intensidade e fixo x variável.
+    columns:
+      - name: origem_dado
+        tests:
+          - accepted_values: {values: ['real']}
+      - name: medida
+        tests:
+          - accepted_values: {values: ['kwh', 'm3']}
+
+  - name: fato_custo_estimado
+    description: Preenchimentos da planilha, parâmetro x direcionador e regra legal. Nunca é conta real.
+    columns:
+      - name: origem_dado
+        tests:
+          - not_null
+          - accepted_values: {values: ['estimado', 'derivado']}
+      - name: cenario
+        tests:
+          - not_null
+          - accepted_values: {values: ['baixo', 'base', 'alto']}
+      - name: metodo
+        tests:
+          - accepted_values:
+              values: ['planilha_copia', 'planilha_media', 'planilha_extrapolacao',
+                       'parametro_x_direcionador', 'regra_legal']
+      - name: valor_rs
+        tests: [not_null]
+
+  - name: dim_parametro_custo
+    columns:
+      - name: parametro_sk
+        tests: [unique, not_null]
+      - name: cenario
+        tests:
+          - accepted_values: {values: ['baixo', 'base', 'alto']}
+      - name: origem_dado
+        tests:
+          - accepted_values: {values: ['estimado', 'derivado']}
+
+  - name: fato_reserva_pagamento
+    columns:
+      - name: reserva
+        tests: [unique, not_null]
+
+  - name: vw_custo_total
+    columns:
+      - name: origem_dado
+        tests:
+          - not_null
+          - accepted_values: {values: ['real', 'estimado', 'derivado']}

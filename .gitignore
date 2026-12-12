@@ -30,3 +30,21 @@ airflow/airflow.db
 desktop.ini
 .vscode/
 .idea/
+
+# Financeiro: dados reais da pousada (ficam no repo privado guest-flow-dados)
+financeiro/fonte/
+financeiro/data/
+financeiro/docs/*.csv
+financeiro/docs/*.html
+financeiro/dbt/*.duckdb
+financeiro/dbt/*.duckdb.wal
+financeiro/dbt/target/
+financeiro/dbt/logs/
+financeiro/dbt/.user.yml
+
+# Financeiro: relatorios com numeros reais (ficam no repo privado guest-flow-dados)
+financeiro/docs/01_inventario.md
+financeiro/docs/01b_decisoes.md
+financeiro/docs/02_consistencia.md
+financeiro/docs/03_plano_camada_financeira.md
+financeiro/docs/04_construcao.md
